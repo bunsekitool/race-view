@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='ja' data-theme='dark'><head><meta charset='UTF-8'><meta name='rv-build' content='20261129T094351'><meta name='viewport' content='width=device-width, initial-scale=1.0, viewport-fit=cover'><meta name='theme-color' content='#131a33'><title>モデル確率(研究用)</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@500;700&family=Outfit:wght@800;900&display=swap' rel='stylesheet'><style>
+<!DOCTYPE html><html lang='ja' data-theme='dark'><head><meta charset='UTF-8'><meta name='rv-build' content='20261129T095029'><meta name='viewport' content='width=device-width, initial-scale=1.0, viewport-fit=cover'><meta name='theme-color' content='#131a33'><title>モデル確率(研究用)</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@500;700&family=Outfit:wght@800;900&display=swap' rel='stylesheet'><style>
 *{box-sizing:border-box}
 :root{
   --page:#0b1024;--card:#131a33;--panel:#1b2447;--ink:#ffffff;
@@ -365,6 +365,18 @@ details.spd[open]{padding-bottom:12px}
 details.spd.pdg summary::after{content:'父・母父の産駒成績だけで並べた順位（AI予測とは別）'}
 details.spd.sim summary::after{content:'AIの勝率と展開の抽選で毎回結果が変わるゲーム'}
 details.spd.chk summary::after{content:'選んだ買い目が当たる確率の目安（市場込みの勝率から）'}
+.mrow{display:flex;gap:8px;width:100%;max-width:440px;margin-top:2px}
+.mcard{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 9px;border-radius:16px;
+  background:linear-gradient(180deg,#fffdf6,#eee4d2);border:3px solid var(--line);box-shadow:0 4px 0 rgba(11,16,36,.5);text-align:center}
+.mcard .k{font:900 10.5px/1 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
+.mcard .v{display:flex;align-items:center;gap:6px}
+.mcard .s{font:900 15px/1 sans-serif;letter-spacing:.02em;color:#ffb01f;-webkit-text-stroke:2.5px rgba(0,0,0,.45);paint-order:stroke fill}
+.mcard .s.off{color:#cfc7b6;-webkit-text-stroke-color:rgba(0,0,0,.3)}
+.mcard .w{font:900 13px/1 'Zen Maru Gothic',sans-serif;color:#20243a}
+.mcard .m{display:flex;gap:3px}
+.mcard .m i{display:block;width:13px;height:13px;border-radius:4px;background:#d9d1c1;border:2px solid rgba(11,16,36,.35)}
+.mcard.kata .m i.on{background:#2f7ad6}.mcard.mid .m i.on{background:#f0b400}.mcard.are .m i.on{background:#e8362f}
+.mcard .c{font:800 10px/1.5 'Zen Maru Gothic',sans-serif;color:#4a4437}
 .arepill{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;margin-top:6px;
   background:linear-gradient(180deg,#fffdf6,#eee4d2);border:3px solid var(--line);box-shadow:0 4px 0 rgba(11,16,36,.5)}
 .arepill .k{font:900 10.5px/1 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
