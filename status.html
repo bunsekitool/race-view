@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang='ja' data-theme='dark'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0, viewport-fit=cover'><meta name='theme-color' content='#131a33'><title>運用ステータス</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@500;700&family=Outfit:wght@800;900&display=swap' rel='stylesheet'><style>
+<!DOCTYPE html><html lang='ja' data-theme='dark'><head><meta charset='UTF-8'><meta name='rv-build' content='20261229T212916'><meta name='viewport' content='width=device-width, initial-scale=1.0, viewport-fit=cover'><meta name='theme-color' content='#131a33'><title>運用ステータス</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@500;700&family=Outfit:wght@800;900&display=swap' rel='stylesheet'><style>
 *{box-sizing:border-box}
 :root{
   --page:#0b1024;--card:#131a33;--panel:#1b2447;--ink:#ffffff;
@@ -20,7 +20,8 @@ a{color:inherit}
 .zm{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:900}
 .num{font-family:Outfit,system-ui,sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
 .app{max-width:400px;width:100%;margin:0 auto;background:var(--card);min-height:100vh;
-  padding-bottom:110px}
+  /* 下の固定ナビ(約79px)＋選択ボタンの浮き(6px)＋余白。ナビはホームバー分だけ伸びるので同じだけ足す(2026-09-22) */
+  padding-bottom:calc(124px + env(safe-area-inset-bottom, 0px))}
 @media(min-width:460px){
   .app{margin:18px auto 0;border:3px solid var(--line);border-radius:26px;
     box-shadow:0 10px 26px rgba(0,0,0,.4);min-height:0}
@@ -176,6 +177,10 @@ a{color:inherit}
   display:inline-flex;align-items:center;justify-content:center;font:900 12px/1 Outfit,sans-serif}
 .why p{margin:2px 0;font:500 11.5px/1.75 'Noto Sans JP',sans-serif;color:#2c2a24}
 .why .wn{margin-top:9px;font:500 10px/1.65 'Noto Sans JP',sans-serif;color:#5e5443}
+.cw{cursor:pointer}
+.hr .b .wbt{min-height:44px;padding:0 10px;border:none;background:none;cursor:pointer;
+  font:900 11.5px/1 'Zen Maru Gothic',sans-serif;color:#4a35b8;text-decoration:underline;text-underline-offset:3px}
+.why.wone{margin-top:4px;padding-top:9px;border-top:2px dashed rgba(11,16,36,.3);cursor:auto}
 .pbase{height:10px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#3b4778,#26305a);
   border:3px solid var(--line);border-top:none}
 .sorts{display:flex;gap:6px;margin:14px 0 0}
@@ -361,6 +366,71 @@ details.spd[open] summary::before{transform:rotate(90deg)}
 details.spd summary::after{content:'自前算出の指数だけで並べた順位（AI予測とは別）';
   font:700 10px/1.4 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
 details.spd[open]{padding-bottom:12px}
+details.spd.pdg summary::after{content:'父・母父の産駒成績だけで並べた順位（AI予測とは別）'}
+details.spd.sim summary::after{content:'AIの勝率と展開の抽選で毎回結果が変わるゲーム'}
+details.spd.chk summary::after{content:'選んだ買い目が当たる確率の目安（市場込みの勝率から）'}
+.mrow{display:flex;gap:8px;width:100%;max-width:440px;margin-top:2px}
+.mcard{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 9px;border-radius:16px;
+  background:linear-gradient(180deg,#fffdf6,#eee4d2);border:3px solid var(--line);box-shadow:0 4px 0 rgba(11,16,36,.5);text-align:center}
+.mcard .k{font:900 10.5px/1 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
+.mcard .v{display:flex;align-items:center;gap:6px}
+.mcard .s{font:900 15px/1 sans-serif;letter-spacing:.02em;color:#ffb01f;-webkit-text-stroke:2.5px rgba(0,0,0,.45);paint-order:stroke fill}
+.mcard .s.off{color:#cfc7b6;-webkit-text-stroke-color:rgba(0,0,0,.3)}
+.mcard .w{font:900 13px/1 'Zen Maru Gothic',sans-serif;color:#20243a}
+.mcard .m{display:flex;gap:3px}
+.mcard .m i{display:block;width:13px;height:13px;border-radius:4px;background:#d9d1c1;border:2px solid rgba(11,16,36,.35)}
+.mcard.kata .m i.on{background:#2f7ad6}.mcard.mid .m i.on{background:#f0b400}.mcard.are .m i.on{background:#e8362f}
+.mcard .c{font:800 10px/1.5 'Zen Maru Gothic',sans-serif;color:#4a4437}
+.arepill{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;margin-top:6px;
+  background:linear-gradient(180deg,#fffdf6,#eee4d2);border:3px solid var(--line);box-shadow:0 4px 0 rgba(11,16,36,.5)}
+.arepill .k{font:900 10.5px/1 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
+.arepill .m{display:flex;gap:3px}
+.arepill .m i{display:block;width:13px;height:13px;border-radius:4px;background:#d9d1c1;border:2px solid rgba(11,16,36,.35)}
+.arepill.kata .m i.on{background:#2f7ad6}.arepill.mid .m i.on{background:#f0b400}.arepill.are .m i.on{background:#e8362f}
+.arepill .w{font:900 12px/1 'Zen Maru Gothic',sans-serif;color:#20243a}
+.chk-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chk-b{min-height:38px;padding:0 12px;border-radius:12px;border:2.5px solid var(--line);background:#fffdf6;
+  font:900 12.5px/1 'Zen Maru Gothic',sans-serif;color:#20243a;cursor:pointer}
+.chk-b[aria-pressed=true]{background:#4b3cc4;color:#fff;border-color:#2b2180}
+.chk-b.q{background:#f1ecff;color:#4b3cc4;border-color:#b9a7ff}
+.chk-hint{font:800 11px/1.5 'Zen Maru Gothic',sans-serif;color:#5e5443;margin:0 0 6px}
+.chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 8px}
+.chk-h{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 8px;border-radius:12px;text-align:left;
+  border:2.5px solid rgba(11,16,36,.25);background:#fff;cursor:pointer}
+.chk-h[aria-pressed=true]{border-color:#4b3cc4;background:#f1ecff;box-shadow:0 0 0 2px #b9a7ff inset}
+.chk-h .wk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);
+  font:900 12px/1 Outfit,sans-serif;flex:0 0 auto}
+.chk-h .t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.chk-h .nm{font:900 12px/1.25 'Zen Maru Gothic',sans-serif;color:#20243a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chk-h small{font:800 9.5px/1.2 'Noto Sans JP',sans-serif;color:#6b5f4d}
+.chk-h .mk{font:900 15px/1 sans-serif;color:#4b3cc4;min-width:1em;text-align:center}
+.chk-res{margin:4px 0 8px;padding:10px 12px;border-radius:14px;background:#fffdf6;border:2.5px solid var(--line);min-height:52px}
+.chk-big{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chk-big .k{font:900 12px/1.3 'Zen Maru Gothic',sans-serif;color:#5e5443}
+.chk-big b{font:900 26px/1 Outfit,sans-serif;color:#4b3cc4}
+.chk-sub{font:700 11px/1.55 'Noto Sans JP',sans-serif;color:#2c2a24;margin-top:4px}
+.chk-wait{font:800 12px/1.5 'Zen Maru Gothic',sans-serif;color:#6b5f4d}
+.sim-lead{font:700 11.5px/1.65 'Noto Sans JP',sans-serif;color:#2c2a24;margin:0 0 8px}
+.sim-cv{width:100%;border-radius:14px;overflow:hidden;border:2.5px solid var(--line);background:#9fd99a;line-height:0}
+.sim-cv canvas{display:block;margin:0 auto}
+.sim-live{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:28px;margin:8px 0 2px}
+.sim-live .sim-ll{font:900 10.5px/1 'Zen Maru Gothic',sans-serif;color:#5e5443;margin-right:2px}
+.sim .wk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);font:900 11.5px/1 Outfit,sans-serif;flex:0 0 auto}
+.sim-say{min-height:2.9em;font:900 12.5px/1.45 'Zen Maru Gothic',sans-serif;color:#20243a;margin:4px 0 8px}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.sim-ctl .btn3d{flex:1 1 30%;min-height:44px;margin:0}
+.sim-pace{font:900 12px/1.5 'Zen Maru Gothic',sans-serif;color:#4b3cc4;margin:10px 0 6px}
+.sim-res{width:100%;border-collapse:collapse;font:800 12px/1.35 'Zen Maru Gothic',sans-serif}
+.sim-res th{font:900 10px/1.3 'Zen Maru Gothic',sans-serif;color:#5e5443;text-align:left;padding:4px;border-bottom:2px solid rgba(11,16,36,.18)}
+.sim-res td{padding:5px 4px;border-bottom:2px dashed rgba(11,16,36,.12);vertical-align:middle}
+.sim-res td.n{font:900 12.5px/1 Outfit,sans-serif;white-space:nowrap}
+.sim-res td .wk{margin-right:5px;vertical-align:middle}
+.sim-res tr.s3 td{background:#fff3c4}
+.sim-ver{font:700 9.5px/1 Outfit,sans-serif;color:#a49a86;text-align:right;margin-top:6px}
+.sim-res small.late{margin-left:5px;color:#b3261e;font:900 10px/1 'Zen Maru Gothic',sans-serif}
+.pdg .spdb i{background:linear-gradient(180deg,#b9a7ff,#6d4fe0)}
+.pdg .spdb{min-width:26px}.pdg .nm2{max-width:7.5em}.pdg .spdt td.v{font-size:11.5px}
+.pdg .few{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;font:900 9px/1.3 'Zen Maru Gothic',sans-serif;color:#5e5443;background:#ece3d1;white-space:nowrap}
 .spdt{width:100%;border-collapse:collapse;font:800 12px/1.4 'Zen Maru Gothic',sans-serif}
 .spdt th{font:900 10px/1.3 'Zen Maru Gothic',sans-serif;color:#5e5443;text-align:left;
   padding:4px 4px 6px 0;border-bottom:2px solid rgba(11,16,36,.18)}
@@ -377,6 +447,28 @@ details.spd[open]{padding-bottom:12px}
 .spdt td.v{font:900 12px/1 Outfit,sans-serif;white-space:nowrap}
 .spdt .up{color:#0a7a55}.spdt .dn{color:#b3261e}
 .spd-note{font:500 10px/1.65 'Noto Sans JP',sans-serif;color:#5e5443;margin-top:10px}
+/* スピード指数の項目切替（2026-10-04） */
+.spdks{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 9px}
+.spdks button{min-height:36px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:#fffdf6;font:900 11px/1 'Zen Maru Gothic',sans-serif;color:#20243a;box-shadow:0 2px 0 rgba(11,16,36,.35)}
+.spdks button[aria-pressed=true]{background:linear-gradient(180deg,#6ee7b0,#12b981);color:#053a28}
+.spdm button{flex:1 1 0;min-height:40px;font-size:12px}
+.spdm button[aria-pressed=true]{background:linear-gradient(180deg,#8b6df5,#6a45e0);color:#fff}
+.spdmn{margin:0 0 9px}
+.spdw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px}
+.spdt2{border-collapse:separate;border-spacing:0;font:800 12px/1.3 'Zen Maru Gothic',sans-serif;min-width:100%}
+.spdt2 th{font:900 10px/1.25 'Zen Maru Gothic',sans-serif;color:#5e5443;padding:4px 5px 6px;text-align:right;white-space:nowrap;border-bottom:2px solid rgba(11,16,36,.18);background:#fffdf6;cursor:pointer}
+.spdt2 th.sel{color:#0a7a55}
+.spdt2 td{padding:5px;text-align:right;white-space:nowrap;border-bottom:2px dashed rgba(11,16,36,.12);font:900 12.5px/1 Outfit,sans-serif;background:#fffdf6}
+.spdt2 tr:last-child td{border-bottom:none}
+.spdt2 .c0{position:sticky;left:0;z-index:1;width:2.6em;min-width:2.6em;text-align:left;color:#4b3cc4;font:900 13px/1 Outfit,sans-serif}
+.spdt2 .c1{position:sticky;left:2.6em;z-index:1;text-align:left;min-width:7.2em;max-width:7.2em;white-space:normal;box-shadow:3px 0 0 -1px rgba(11,16,36,.12)}
+.spdt2 .c1 .nm2{display:block;font:800 11.5px/1.25 'Zen Maru Gothic',sans-serif;overflow-wrap:anywhere}
+.spdt2 .c1 .wk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);font:900 11px/1 Outfit,sans-serif;margin-bottom:2px}
+.spdt2 td.h1{background:#ff9a6b}.spdt2 td.h2{background:#ffc96b}.spdt2 td.h3{background:#fff0bf}
+.spdt2 td.sel{outline:2.5px solid #0a7a55;outline-offset:-2.5px}
+.spdt2 td small{font-size:9px;margin-left:1px}
+.spdt2 td.na{color:#a49a86;font-weight:700}
+.nm2 small.sa{display:inline-block;margin-left:3px;font:800 9.5px/1.2 'Zen Maru Gothic',sans-serif;color:#6b5f4d;white-space:nowrap}
 details.da{margin:13px 12px 0;padding:0 12px;border-radius:18px;
   background:linear-gradient(180deg,#fffdf6,#f2ebdd);border:3px solid var(--line);
   box-shadow:0 5px 0 rgba(11,16,36,.5);color:#20243a}
@@ -442,7 +534,7 @@ details.da tr[data-baba]{display:none}
 @keyframes gw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .bar i,.ab .f,.mb i{transform-origin:left center;animation:gw .9s cubic-bezier(.2,.9,.2,1) both}
 @media(prefers-reduced-motion:reduce){.bar i,.ab .f,.mb i{animation:none}}
-.nojs .vtabs,.nojs .rbar,.nojs #dlBtn,.nojs #themeBtn,.nojs .bn[data-m]{display:none}
+.nojs .vtabs,.nojs .rbar,.nojs #dlBtn,.nojs #themeBtn,.nojs #rfBtn,.nojs .bn[data-m]{display:none}
 .ssr-race+.ssr-race{margin-top:26px;border-top:3px solid var(--line)}
 
 .sp{padding:14px 12px 4px;color:var(--ink)}
@@ -531,10 +623,9 @@ details.da tr[data-baba]{display:none}
 .sp .card .hist{font:700 10.5px/1.5 ui-monospace,Consolas,monospace;color:#6b5f4d;margin-top:5px;
   white-space:nowrap;overflow-x:auto}
 .sp .ok{color:#0a7a55}.sp .bad{color:#b3261e}
-</style></head><body><div class='app'><header class='top'><div class='tt'><span class='ttl'>モデル確率</span><span class='date' style='font-family:"Zen Maru Gothic",sans-serif'>運用ステータス</span><div class='meta'>最終更新 2026-09-21 09:30</div></div><button id='themeBtn' class='tbtn' aria-label='テーマ切替'>◐</button></header><main class='sp'><div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>日次バッチ（予想の生成・公開）</div><div class='mt'>正常終了  09/20 16:40・16時間前</div><div class='hist'>09/20 16:40 OK 09/20 13:29 OK 09/20 13:03 OK 09/20 09:56 OK 09/19 08:42 OK</div></div></div>
-<div class='card'><div class='ic bad'>!</div><div class='bd'><div class='ti'>答え合わせ（毎週月曜）</div><div class='mt'>最終 2026-09-12 10:39  累積 269R・本命92勝</div><div class='warn'>09/12・09/13・09/19・09/20・09/21 の答え合わせが未処理。EveryDB3 で取込をすると次回反映されます。</div></div></div>
-<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>バックアップ（毎週月曜・実体は月1回）</div><div class='mt'>最終 09/07 08:40・14日前</div></div></div>
-<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>月次再学習</div><div class='mt'>最終 08/31 10:32・20日前  当月分は実施済み</div><div class='hist'>現行モデル 学習〜2026-06-14 / 較正〜2026-09-20 / w=0.00</div></div></div>
-<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>取込設定（EveryDB3）</div><div class='mt'>時系列オッズは有効</div></div></div>
-<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>スマホからの接続</div><div class='mt'>起動中（接続の確認待ち）</div></div></div>
-<div class='card'><div class='ic '>·</div><div class='bd'><div class='ti'>実行キュー</div><div class='mt'>待ちなし</div></div></div><div class='note'>このページは PC が動いているときだけ更新されます。表示しているのは<b>最後に記録できた時点の状態</b>です。研究用の参考表示です。買い目の推奨ではありません。事前検証の結論として、本モデルの単勝市場に対する優位は確認されていません（市場の方が正確です）。オッズ・確定成績等の JRA-VAN データは掲載していません。</div></main></div><nav class='bnav' aria-label='メニュー'><div class='bn-in'><a class='bn' href='index.html'><span class='ico'>日</span><span class='lb'>日付</span></a><a class='bn' href='latest.html'><span class='ico'>R</span><span class='lb'>レース</span></a><a class='bn' href='summary.html'><span class='ico'>✓</span><span class='lb'>答え合わせ</span></a><a class='bn' href='status.html' aria-selected='true'><span class='ico'>!</span><span class='lb'>運用</span></a></div></nav><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('raceview.theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.getElementById('themeBtn');if(b)b.onclick=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('raceview.theme',n)}catch(e){}};})();</script></body></html>
+</style></head><body><div class='app'><header class='top'><div class='tt'><span class='ttl'>モデル確率</span><span class='date' style='font-family:"Zen Maru Gothic",sans-serif'>運用ステータス</span><div class='meta'>最終更新 2026-12-29 21:29</div></div><button id='rfBtn' class='tbtn' aria-label='最新の内容に更新（キャッシュを消して読み直す）'>↻</button><button id='themeBtn' class='tbtn' aria-label='テーマ切替'>◐</button></header><main class='sp'><div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>予想の公開</div><div class='mt'>12/27 開催分  予想の作成 2026-12-27 12:02</div><div class='hist' style='white-space:normal'>これまで 12/26 14回 / 12/20 11回 / 12/19 2回 / 12/13 13回</div></div></div>
+<div class='card'><div class='ic bad'>!</div><div class='bd'><div class='ti'>答え合わせ</div><div class='mt'>最終 2026-12-26 22:45</div><div class='warn'>12/26・12/27 が未処理。レース結果を取り込んで答え合わせをすると反映されます。</div><div class='hist' style='white-space:normal'>累積 AI予測 1109R・本命295勝 / 市場込み 1059R・本命356勝</div></div></div>
+<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>現行モデル</div><div class='mt'>第四陣・5本の平均  学習〜2026-07-11 / 較正〜2026-10-12</div><div class='hist' style='white-space:normal'>再学習 2026-10-17 08:31</div></div></div>
+<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>市場込みAI予測の混ぜ方</div><div class='mt'>発走までの時間で変更（time-v1・2026-12-27〜）</div><div class='hist' style='white-space:normal'>AIの重み 10分前 0.14 / 60分前 0.22 / 480分前 0.31</div></div></div>
+<div class='card'><div class='ic bad'>!</div><div class='bd'><div class='ti'>バックアップ（月1回）</div><div class='mt'>最後に完了 2026-12-07 11:50</div><div class='warn'>12/28 03:00 は空き容量不足で中断しました</div></div></div>
+<div class='card'><div class='ic ok'>✓</div><div class='bd'><div class='ti'>取込設定（EveryDB3）</div><div class='mt'>時系列オッズは有効</div></div></div><div class='note'>このページは予想や答え合わせを公開したときに更新されます。表示しているのは<b>最後に記録できた時点の状態</b>です。研究用の参考表示です。買い目の推奨ではありません。事前検証の結論として、本モデルの単勝市場に対する優位は確認されていません（市場の方が正確です）。オッズ・確定成績等の JRA-VAN データは掲載していません。</div></main></div><nav class='bnav' aria-label='メニュー'><div class='bn-in'><a class='bn' href='index.html'><span class='ico'>日</span><span class='lb'>日付</span></a><a class='bn' href='latest.html'><span class='ico'>R</span><span class='lb'>レース</span></a><a class='bn' href='summary.html'><span class='ico'>✓</span><span class='lb'>答え合わせ</span></a><a class='bn' href='status.html' aria-selected='true'><span class='ico'>!</span><span class='lb'>運用</span></a></div></nav><script>(function(){var d=document.documentElement,t=null;function rfReload(){var b=document.getElementById('rfBtn');if(b){b.disabled=true;b.textContent='…'}var base=location.href.split('#')[0].split('?')[0],dir=base.slice(0,base.lastIndexOf('/')+1);var us=[base,dir+'latest.html',dir+'index.html',dir+'summary.html'];var ps=us.map(function(u){try{return fetch(u,{cache:'reload'}).catch(function(){})}catch(e){return null}});var go=function(){location.replace(base+'?v='+Date.now()+location.hash)};try{Promise.all(ps).then(go,go);setTimeout(go,4000)}catch(e){go()}}var rb=document.getElementById('rfBtn');if(rb)rb.onclick=rfReload;(function(){try{var m=document.querySelector('meta[name="rv-build"]');if(!m||!window.fetch)return;var cur=m.getAttribute('content'),base=location.href.split('#')[0].split('?')[0],re=new RegExp('name=.rv-'+'build. content=.([0-9T]+).');fetch(base,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var x=re.exec(t||'');if(!x||x[1]===cur||x[1]<cur)return;var bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:#4b3cc4;color:#fff;border:3px solid #2b2180;box-shadow:0 6px 0 rgba(11,16,36,.45);font:900 13px/1.4 sans-serif';var tx=document.createElement('span');tx.textContent='新しい内容があります';bar.appendChild(tx);var bt=document.createElement('button');bt.textContent='更新する';bt.style.cssText='min-height:40px;padding:0 14px;border-radius:10px;border:2px solid #fff;background:#fff;color:#4b3cc4;font:900 13px/1 sans-serif;cursor:pointer';bt.onclick=rfReload;bar.appendChild(bt);document.body.appendChild(bar)}).catch(function(){})}catch(e){}})();try{t=localStorage.getItem('raceview.theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.getElementById('themeBtn');if(b)b.onclick=function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('raceview.theme',n)}catch(e){}};})();</script></body></html>
